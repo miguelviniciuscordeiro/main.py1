@@ -1,0 +1,44 @@
+import time  # Importa a biblioteca para usar pausas (delay)
+
+# Mensagem de boas-vindas e instruções
+print("📘 Bem-vindo ao Dicionário de Palavras Modernas!")
+print("Digite uma palavra em MAIÚSCULO para descobrir o significado.")
+print("Você também pode adicionar novas palavras!")
+print("Digite 'SAIR' para encerrar o programa.\n")
+
+# Dicionário com palavras modernas e seus significados
+meme_dict = {
+    "CRINGE": "Algo vergonhoso ou constrangedor",
+    "STALKEAR": "Investigar a vida de alguém online",
+    "LOL": "Rindo muito",
+    "HYPE": "Algo muito empolgante",
+    "FLOP": "Algo que fracassou"
+}
+
+# Loop infinito (o programa só para quando o usuário digitar "SAIR")
+while True:
+    
+    # Pede ao usuário uma palavra e transforma em maiúscula
+    word = input("\nDigite uma palavra: ").upper()
+
+    # Verifica se o usuário quer sair do programa
+    if word == "SAIR":
+        print("\n👋 Obrigado por usar o dicionário!")
+        break  # Encerra o loop
+
+    # Verifica se a palavra existe no dicionário
+    if word in meme_dict:
+        print("Significado:", meme_dict[word])  # Mostra o significado
+    else:
+        print("❌ Palavra não encontrada.")  # Caso não exista
+        
+        # Pergunta se o usuário quer adicionar a palavra
+        add = input("Deseja adicionar essa palavra ao dicionário? (S/N): ").upper()
+        
+        # Se o usuário quiser adicionar
+        if add == "S":
+            meaning = input("Digite o significado: ")  # Pede o significado
+            meme_dict[word] = meaning  # Adiciona ao dicionário
+            print("✅ Palavra adicionada com sucesso!")
+
+    time.sleep(1)  # Pausa de 1 segundo antes de repetir o loop
